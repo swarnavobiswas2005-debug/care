@@ -36,6 +36,15 @@ const experiences = [
     cta: "Craft Something",
     color: "from-[#3D0A14] to-primary-wine",
     image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=40&w=600&auto=format&fit=crop", // Hands heart
+  },
+  {
+    id: "christmas",
+    title: "CHRISTMAS (SEASONAL)",
+    description: "Warm winter wishes, snowflakes, and cozy memories for someone special.",
+    cta: "Craft Christmas Letter",
+    color: "from-[#0E2A1E] via-[#1B3D2C] to-[#4A0E1B]",
+    image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?q=40&w=1000&auto=format&fit=crop", // Christmas lights
+    featured: true,
   }
 ];
 
@@ -74,6 +83,7 @@ export function ExperienceTypes() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
+              className={"featured" in exp && exp.featured ? "md:col-span-2" : ""}
             >
               <Link href={isLoggedIn ? `/create/${exp.id}` : `/login`} className="group block h-full experience-card-hover">
                 <div className={`relative h-[400px] rounded-2xl overflow-hidden bg-gradient-to-b ${exp.color} border border-white/10 shadow-xl shadow-primary-black/50`}>

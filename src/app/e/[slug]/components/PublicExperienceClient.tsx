@@ -27,7 +27,7 @@ const EMOTION_CONFIG = {
 
 function determineEmotion(text: string, type?: string): Emotion {
   if (type === "apology") return "sad";
-  if (type === "birthday") return "joyful";
+  if (type === "birthday" || type === "christmas") return "joyful";
   if (type === "proposal" || type === "anniversary" || type === "love-letter") return "romantic";
 
   if (!text) return "romantic";
@@ -91,6 +91,29 @@ const FloatingElements = ({ emotion, type, isCinematic }: { emotion: Emotion, ty
     }));
     setElements(newElements);
   }, [emotion]);
+
+  if (type === 'christmas') {
+    return (
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        {elements.map(el => (
+          <motion.div
+            key={el.id}
+            initial={{ y: "-10vh", opacity: 0 }}
+            animate={{ y: "110vh", opacity: [0, 0.75, 0], x: [0, 20, -20, 0] }}
+            transition={{ duration: parseFloat(el.animationDuration), repeat: Infinity, delay: parseFloat(el.delay as string) }}
+            className={`absolute select-none ${isCinematic ? 'text-[#F3E5AB]' : 'text-[#1B4332]/40'}`}
+            style={{
+              left: el.left,
+              fontSize: `${(el.size || 4) * 2.5}px`,
+              textShadow: isCinematic ? '0 0 10px rgba(243,229,171,0.5)' : 'none',
+            }}
+          >
+            ❄
+          </motion.div>
+        ))}
+      </div>
+    );
+  }
 
   if (emotion === 'romantic') {
     return (
@@ -268,7 +291,7 @@ export default function PublicExperienceClient({
     
     return (
       <main 
-        className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden select-none bg-gradient-to-br from-[#381621] to-[#1E090F]"
+        className={`min-h-screen flex flex-col items-center justify-center relative overflow-hidden select-none ${content.experienceType === 'christmas' ? 'bg-gradient-to-br from-[#0A1F16] via-[#163628] to-[#2B0810]' : 'bg-gradient-to-br from-[#381621] to-[#1E090F]'}`}
         onContextMenu={(e) => e.preventDefault()}
       >
         {isHighSpeed ? (
@@ -287,7 +310,7 @@ export default function PublicExperienceClient({
           {/* Main Card */}
           <div className="bg-[#FDFBF7] rounded-[24px] shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden relative border border-white/5">
             {/* Mac Header */}
-            <div className="h-12 bg-[#2E131A] flex items-center px-5 gap-2.5 relative">
+            <div className={`h-12 flex items-center px-5 gap-2.5 relative ${content.experienceType === 'christmas' ? 'bg-[#0F261C]' : 'bg-[#2E131A]'}`}>
               <div className="flex gap-2">
                 <div className="w-3 h-3 rounded-full bg-white/20"></div>
                 <div className="w-3 h-3 rounded-full bg-white/20"></div>
@@ -304,7 +327,7 @@ export default function PublicExperienceClient({
                 Hey, {content.recipient || "there"}...
               </h2>
               <h1 className="font-display text-5xl md:text-[64px] text-[#110B0D] leading-[1.1] mb-6">
-                I wrote you a letter.
+                {content.experienceType === 'christmas' ? 'A Christmas letter for you.' : 'I wrote you a letter.'}
               </h1>
               
               <div className="font-mono text-xs font-medium tracking-widest text-black/40 mb-12">
@@ -313,9 +336,9 @@ export default function PublicExperienceClient({
 
               <button 
                 onClick={startExperience}
-                className="bg-[#391520] text-white hover:bg-[#4A1D2B] transition-colors rounded-full px-8 py-3.5 flex items-center gap-3 font-medium text-[15px] shadow-xl transform hover:scale-105 duration-300"
+                className={`${content.experienceType === 'christmas' ? 'bg-[#1B4332] hover:bg-[#133224]' : 'bg-[#391520] hover:bg-[#4A1D2B]'} text-white transition-colors rounded-full px-8 py-3.5 flex items-center gap-3 font-medium text-[15px] shadow-xl transform hover:scale-105 duration-300`}
               >
-                <Heart size={16} fill="currentColor" className="text-white" /> Open My Letter
+                <Heart size={16} fill="currentColor" className="text-white" /> {content.experienceType === 'christmas' ? 'Open Christmas Letter' : 'Open My Letter'}
               </button>
             </div>
           </div>
@@ -568,6 +591,7 @@ export default function PublicExperienceClient({
            content.experienceType === 'anniversary' ? 'Forever yours,' :
            content.experienceType === 'proposal' ? 'Yours eternally,' :
            content.experienceType === 'birthday' ? 'Warmest wishes,' :
+           content.experienceType === 'christmas' ? 'Merry Christmas & all my love,' :
            content.experienceType === 'just-because' ? 'Thinking of you,' :
            'With love,'} <br/> 
           <span className="text-3xl mt-2 block">{content.sender || "Me"}</span>

@@ -13,7 +13,7 @@ type Emotion = "romantic" | "sad" | "joyful";
 
 function determineEmotion(text: string, type?: string): Emotion {
   if (type === "apology") return "sad";
-  if (type === "birthday") return "joyful";
+  if (type === "birthday" || type === "christmas") return "joyful";
   if (type === "proposal" || type === "anniversary" || type === "love-letter") return "romantic";
   
   if (!text) return "romantic";
@@ -50,6 +50,25 @@ const FloatingElements = ({ emotion, type }: { emotion: Emotion, type?: string }
     }));
     setElements(newElements);
   }, [emotion]);
+
+  if (type === 'christmas') {
+    return (
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        {elements.map(el => (
+          <motion.div
+            key={el.id}
+            initial={{ y: "-100px", opacity: 0 }}
+            animate={{ y: "800px", opacity: [0, 0.75, 0], x: [0, 15, -15, 0] }}
+            transition={{ duration: parseFloat(el.animationDuration), repeat: Infinity, delay: parseFloat(el.delay) }}
+            className="absolute text-amber-300/80 text-base select-none"
+            style={{ left: el.left }}
+          >
+            ❄
+          </motion.div>
+        ))}
+      </div>
+    );
+  }
 
   if (emotion === 'romantic') {
     return (
@@ -118,7 +137,9 @@ function ExperienceBuilderContent() {
   // States
   const [recipient, setRecipient] = useState("");
   const [sender, setSender] = useState("");
-  const [title, setTitle] = useState(type === "apology" ? "I am so sorry..." : "Our Story");
+  const [title, setTitle] = useState(
+    type === "apology" ? "I am so sorry..." : type === "christmas" ? "Merry Christmas, my love" : "Our Story"
+  );
   const [message, setMessage] = useState("");
   const [youtubeUrl, setYoutubeUrl] = useState("");
   const [youtubeStart, setYoutubeStart] = useState("");
@@ -733,6 +754,7 @@ function ExperienceBuilderContent() {
                   type === 'anniversary' ? 'Forever yours,' :
                   type === 'proposal' ? 'Yours eternally,' :
                   type === 'birthday' ? 'Warmest wishes,' :
+                  type === 'christmas' ? 'Merry Christmas & all my love,' :
                   type === 'just-because' ? 'Thinking of you,' :
                   'With love,'} <br/> 
                  <span className="text-xl mt-1 block">{sender || "Me"}</span>

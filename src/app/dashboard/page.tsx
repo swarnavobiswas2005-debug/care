@@ -176,6 +176,14 @@ export default function Dashboard() {
                   <span className="text-2xl group-hover:scale-110 transition-transform">🌙</span>
                   <span className="font-medium text-primary-wine">Just Because</span>
                 </Link>
+                <Link href="/christmas" className="col-span-1 sm:col-span-2 mt-2 flex items-center gap-4 p-5 rounded-2xl border-2 border-[#1B4332]/25 bg-gradient-to-r from-[#0E2A1E]/5 via-[#1B4332]/5 to-[#731C2D]/5 hover:border-[#1B4332]/50 hover:from-[#0E2A1E]/10 hover:to-[#731C2D]/10 transition-all group relative overflow-hidden">
+                  <div className="absolute top-0 right-0 bg-[#1B4332] text-[#F3E5AB] text-[10px] font-bold uppercase tracking-widest px-4 py-1.5 rounded-bl-xl">Seasonal</div>
+                  <span className="text-3xl group-hover:scale-110 transition-transform">🎄</span>
+                  <div className="flex flex-col">
+                    <span className="font-bold text-[#1B4332] text-lg">Christmas</span>
+                    <span className="text-sm text-[#1B4332]/70">Warm winter wishes & festive memories</span>
+                  </div>
+                </Link>
               </div>
             </motion.div>
           </div>

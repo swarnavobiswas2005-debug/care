@@ -62,6 +62,16 @@ const experiencesList = [
     path: "/just-because",
     color: "from-[#3D0A14] to-primary-wine",
     image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=40&w=600&auto=format&fit=crop", // Hands heart
+  },
+  {
+    id: "christmas",
+    name: "Christmas",
+    description: "Under the mistletoe, with you. Wrap winter memories and warm wishes into a festive keepsake.",
+    cta: "Craft Christmas Letter",
+    path: "/christmas",
+    color: "from-[#0E2A1E] via-[#1B3D2C] to-[#4A0E1B]",
+    image: "https://images.unsplash.com/photo-1512389142860-9c449e58a543?q=40&w=1000&auto=format&fit=crop", // Christmas lights
+    featured: true,
   }
 ];
 
@@ -99,6 +109,7 @@ export default function ExperiencesPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
+              className={"featured" in exp && exp.featured ? "md:col-span-2 lg:col-span-3" : ""}
             >
               <Link href={exp.path} className="group block h-full">
                 <div className={`relative h-[450px] rounded-3xl overflow-hidden bg-gradient-to-b ${exp.color} border border-white/10 shadow-xl shadow-black/20 transform group-hover:-translate-y-2 transition-all duration-500 ease-out`}>
