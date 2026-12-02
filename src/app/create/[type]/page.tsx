@@ -493,14 +493,6 @@ function ExperienceBuilderContent() {
                     * <strong className="text-black/60">YouTube is highly recommended</strong> for full song playback. Spotify only allows 30-second previews.
                   </p>
                 )}
-                
-                {type === "durga-puja" && (
-                  <div className="bg-[#8B0000]/5 p-3 rounded-lg border border-[#8B0000]/10 mt-2 space-y-1">
-                    <p className="text-xs font-bold text-[#8B0000]">🎶 Ashtami Special Song Suggestions:</p>
-                    <p className="text-[11px] text-black/60 font-medium">For Male Friend: <span className="text-[#8B0000] cursor-pointer underline" onClick={() => { setYoutubeUrl('https://www.youtube.com/watch?v=yD0dpeS1eak'); setYoutubeStart('90'); setYoutubeEnd('120'); }}>Click to use (1:30)</span></p>
-                    <p className="text-[11px] text-black/60 font-medium">For Female Friend: <span className="text-[#8B0000] cursor-pointer underline" onClick={() => { setYoutubeUrl('https://www.youtube.com/watch?v=yD0dpeS1eak'); setYoutubeStart('172'); setYoutubeEnd('200'); }}>Click to use (2:52)</span></p>
-                  </div>
-                )}
               </div>
 
               <div className="space-y-2">
@@ -741,7 +733,6 @@ function ExperienceBuilderContent() {
                   type === 'anniversary' ? 'Forever yours,' :
                   type === 'proposal' ? 'Yours eternally,' :
                   type === 'birthday' ? 'Warmest wishes,' :
-                  type === 'durga-puja' ? 'পার্মানেন্ট অষ্টমীতে তোমার হাত ধরার পার্টনার' :
                   type === 'just-because' ? 'Thinking of you,' :
                   'With love,'} <br/> 
                  <span className="text-xl mt-1 block">{sender || "Me"}</span>

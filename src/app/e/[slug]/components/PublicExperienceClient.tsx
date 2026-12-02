@@ -27,7 +27,7 @@ const EMOTION_CONFIG = {
 
 function determineEmotion(text: string, type?: string): Emotion {
   if (type === "apology") return "sad";
-  if (type === "birthday" || type === "durga-puja") return "joyful";
+  if (type === "birthday") return "joyful";
   if (type === "proposal" || type === "anniversary" || type === "love-letter") return "romantic";
 
   if (!text) return "romantic";
@@ -248,10 +248,10 @@ export default function PublicExperienceClient({
   }
 
   const containsBengali = (text: string) => /[\u0980-\u09FF]/.test(text || '');
-  const titleFont = containsBengali(content.title || "") || content.experienceType === 'durga-puja' ? 'font-bengali' : emotion === 'sad' ? 'font-cormorant' : emotion === 'joyful' ? 'font-quicksand font-bold' : 'font-display';
-  const messageFont = containsBengali(content.message || "") || content.experienceType === 'durga-puja' ? 'font-bengali text-xl md:text-2xl' : emotion === 'sad' ? 'font-cormorant' : emotion === 'joyful' ? 'font-quicksand font-medium' : 'font-serif';
-  const senderFont = containsBengali(content.sender || "") || content.experienceType === 'durga-puja' ? 'font-bengali text-[#8B0000]' : emotion === 'sad' ? 'font-cormorant italic text-slate-500' : emotion === 'joyful' ? 'font-quicksand font-bold text-amber-500' : 'font-display italic text-[#8B5E66]';
-  const recipientFont = containsBengali(content.recipient || "") || content.experienceType === 'durga-puja' ? 'font-bengali text-[#8B5E66]' : '';
+  const titleFont = containsBengali(content.title || "") ? 'font-bengali' : emotion === 'sad' ? 'font-cormorant' : emotion === 'joyful' ? 'font-quicksand font-bold' : 'font-display';
+  const messageFont = containsBengali(content.message || "") ? 'font-bengali text-xl md:text-2xl' : emotion === 'sad' ? 'font-cormorant' : emotion === 'joyful' ? 'font-quicksand font-medium' : 'font-serif';
+  const senderFont = containsBengali(content.sender || "") ? 'font-bengali text-[#8B0000]' : emotion === 'sad' ? 'font-cormorant italic text-slate-500' : emotion === 'joyful' ? 'font-quicksand font-bold text-amber-500' : 'font-display italic text-[#8B5E66]';
+  const recipientFont = containsBengali(content.recipient || "") ? 'font-bengali text-[#8B5E66]' : '';
 
   const config = EMOTION_CONFIG[emotion];
   const isCinematic = template === 'cinematic';
@@ -568,7 +568,6 @@ export default function PublicExperienceClient({
            content.experienceType === 'anniversary' ? 'Forever yours,' :
            content.experienceType === 'proposal' ? 'Yours eternally,' :
            content.experienceType === 'birthday' ? 'Warmest wishes,' :
-           content.experienceType === 'durga-puja' ? 'পার্মানেন্ট অষ্টমীতে তোমার হাত ধরার পার্টনার' :
            content.experienceType === 'just-because' ? 'Thinking of you,' :
            'With love,'} <br/> 
           <span className="text-3xl mt-2 block">{content.sender || "Me"}</span>
